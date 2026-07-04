@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siqueira IPTV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000; color: #fff; }
+        .bg-card { background: #111; border: 1px solid #222; }
+        .text-blue { color: #3b82f6; }
+        .bg-blue-btn { background: #3b82f6; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; z-index: 50; }
+    </style>
+</head>
+<body class="min-h-screen p-4 flex flex-col items-center justify-center">
+
+    <div id="app" class="w-full max-w-md pb-24">
+        
+        <!-- Tela Inicial -->
+        <div id="screen-home" class="text-center space-y-6">
+            <h1 class="text-5xl font-black text-blue-500">SIQUEIRA IPTV</h1>
+            <p class="text-slate-300">Seja muito bem-vindo à Siqueira IPTV! É uma satisfação ter você conosco. Esperamos oferecer a melhor experiência em entretenimento. Obrigado por confiar em nosso serviço!</p>
+            <button onclick="showScreen('menu')" class="w-full py-4 bg-blue-btn rounded-xl font-bold hover:scale-105 transition-all">Entrar no aplicativo</button>
+        </div>
+
+        <!-- Menu -->
+        <div id="screen-menu" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold text-center">Menu Principal</h2>
+            <div class="text-center p-4 bg-blue-900/20 rounded-xl border border-blue-900">
+                <p class="text-sm text-blue-400 font-bold">Atendimento WhatsApp:</p>
+                <p class="text-xl font-mono text-white">(47) 99958-2873</p>
+            </div>
+            <div class="space-y-4">
+                <button onclick="showScreen('iptv')" class="w-full p-6 bg-card rounded-2xl text-left">📺 O que é IPTV?</button>
+                <button onclick="showScreen('plans')" class="w-full p-6 bg-card rounded-2xl text-left">💎 Planos</button>
+                <button onclick="initQuiz()" class="w-full p-6 bg-card rounded-2xl text-left border border-blue-900">🎁 Desconto de Boas-vindas</button>
+            </div>
+        </div>
+
+        <!-- Conteúdo IPTV -->
+        <div id="screen-iptv" class="hidden space-y-4">
+            <h2 class="text-xl font-bold text-blue-500">O que é IPTV?</h2>
+            <p class="text-slate-300">IPTV é uma tecnologia que transmite canais de TV, filmes e séries pela internet, oferecendo praticidade, qualidade de imagem e uma grande variedade de conteúdos.</p>
+            <button onclick="showScreen('menu')" class="text-blue-500 underline">Voltar</button>
+        </div>
+
+        <!-- Planos -->
+        <div id="screen-plans" class="hidden space-y-4">
+            <h2 class="text-2xl font-bold mb-4">Planos</h2>
+            <div class="space-y-4">
+                <div class="bg-card p-6 rounded-2xl">
+                    <p class="font-bold">1 mês</p><p class="text-2xl text-blue-500">R$ 35,00</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Tenho%20interesse%20em%20assinar%20o%20plano%20da%20Siqueira%20IPTV." class="block mt-4 w-full py-3 bg-blue-btn text-center rounded-xl font-bold">Assinar Agora</a>
+                </div>
+                <div class="bg-card p-6 rounded-2xl">
+                    <p class="font-bold">2 meses</p><p class="text-2xl text-blue-500">R$ 70,00</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Tenho%20interesse%20em%20assinar%20o%20plano%20da%20Siqueira%20IPTV." class="block mt-4 w-full py-3 bg-blue-btn text-center rounded-xl font-bold">Assinar Agora</a>
+                </div>
+                <div class="bg-card p-6 rounded-2xl">
+                    <p class="font-bold">3 meses</p><p class="text-2xl text-blue-500">R$ 99,00</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Tenho%20interesse%20em%20assinar%20o%20plano%20da%20Siqueira%20IPTV." class="block mt-4 w-full py-3 bg-blue-btn text-center rounded-xl font-bold">Assinar Agora</a>
+                </div>
+            </div>
+            <button onclick="showScreen('menu')" class="w-full py-2 text-slate-400">Voltar</button>
+        </div>
+
+        <!-- Quiz -->
+        <div id="screen-quiz" class="hidden space-y-4">
+            <div id="quiz-content"></div>
+        </div>
+
+        <!-- Resultado Oferta -->
+        <div id="screen-offer" class="hidden text-center space-y-4">
+            <h2 class="text-2xl text-green-500 font-bold">🎉 Parabéns!</h2>
+            <p>Você ganhou 17% de desconto!</p>
+            <div class="text-left bg-card p-4 rounded-xl border border-green-900 space-y-2">
+                <p>1 mês: R$ 29,05</p>
+                <p>2 meses: R$ 58,10</p>
+                <p>3 meses: R$ 82,17</p>
+            </div>
+            <a href="https://wa.me/5547999582873?text=Olá!%20Ganhei%20o%20desconto%20de%20boas-vindas%20de%2017%%20e%20gostaria%20de%20assinar%20meu%20plano." class="block w-full py-3 bg-green-600 rounded-xl font-bold">Garantir Meu Desconto</a>
+        </div>
+
+        <!-- Erro Desconto -->
+        <div id="screen-error" class="hidden text-center space-y-4">
+            <h2 class="text-2xl text-red-500 font-bold">Que pena!</h2>
+            <p>Você não conseguiu liberar o desconto. Conforme as regras, o desafio pode ser realizado apenas uma vez.</p>
+            <button onclick="showScreen('menu')" class="w-full py-3 bg-slate-800 rounded-xl">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/5547999582873" class="whatsapp-float bg-green-500 p-4 rounded-full shadow-lg font-bold">
+        Falar com a Siqueira IPTV
+    </a>
+
+    <script>
+        const screens = ['home', 'menu', 'iptv', 'plans', 'quiz', 'offer', 'error'];
+        const quizData = [
+            { q: "Qual planeta é conhecido como Planeta Vermelho?", a: ["Terra", "Marte", "Saturno", "Netuno"], correct: 1 },
+            { q: "Quanto é 8 × 7?", a: ["54", "56", "64", "48"], correct: 1 },
+            { q: "Qual é a capital do Brasil?", a: ["Rio de Janeiro", "Brasília", "Salvador", "São Paulo"], correct: 1 },
+            { q: "Quantos dias tem uma semana?", a: ["6", "7", "8", "5"], correct: 1 },
+            { q: "Qual animal é conhecido como o Rei da Selva?", a: ["Tigre", "Leão", "Lobo", "Urso"], correct: 1 }
+        ];
+
+        let currentQ = 0, score = 0;
+
+        function showScreen(id) {
+            screens.forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
+            document.getElementById('screen-' + id).classList.remove('hidden');
+        }
+
+        function initQuiz() {
+            currentQ = 0; score = 0;
+            showScreen('quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentQ];
+            let html = `<p class="mb-2 text-sm text-blue-400">Pergunta ${currentQ + 1} de 5</p><h2 class="font-bold mb-4">${q.q}</h2>`;
+            q.a.forEach((opt, i) => {
+                html += `<button onclick="checkAnswer(${i})" class="w-full p-4 mb-2 bg-card rounded-lg border border-slate-700 hover:border-blue-500">${opt}</button>`;
+            });
+            document.getElementById('quiz-content').innerHTML = html;
+        }
+
+        function checkAnswer(i) {
+            if(i === quizData[currentQ].correct) score++;
+            else { showScreen('error'); return; }
+            
+            currentQ++;
+            if(currentQ < quizData.length) renderQuestion();
+            else showScreen('offer');
+        }
+    </script>
+</body>
+</html>
+<a href="https://wa.me/5547999582873" target="_blank">
+    <button>Falar no WhatsApp</button>
+</a>
